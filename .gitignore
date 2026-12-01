@@ -1,0 +1,17 @@
+# Secrets and local environment files
+.env
+.env.local
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local databases and generated outputs
+data/*.db
+data/*.sqlite
+data/*.sqlite3

@@ -1,0 +1,11 @@
+# Core dependencies listed in docs/TRD.md (plus PyYAML & pytest for config and testing)
+pyyaml>=6.0
+pytest>=8.0
+numpy>=1.26
+scikit-learn>=1.4
+sentence-transformers>=2.6
+streamlit>=1.32
+matplotlib>=3.8
+# Optional API / vector-store extras from docs/TRD.md:
+# fastapi>=0.115
+# faiss-cpu>=1.8

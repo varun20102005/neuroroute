@@ -1,0 +1,64 @@
+# NeuroRoute configuration
+# Environment variables (see .env.example) override values defined here.
+
+models:
+  small:
+    provider: groq
+    name: llama-3.1-8b-instant
+  mid:
+    provider: groq
+    name: llama-3.3-70b-versatile
+  large:
+    provider: gemini
+    name: gemini-2.5-flash
+  verifier:
+    provider: gemini
+    name: gemini-2.5-flash
+  embedding:
+    provider: local
+    name: all-MiniLM-L6-v2
+
+# ==============================================================================
+# PLACEHOLDER MODEL PRICING (USD per 1,000,000 tokens)
+# WARNING: All prices below are PLACEHOLDERS and NEED MANUAL UPDATE from each
+# provider's current pricing page before reporting any cost numbers.
+# ==============================================================================
+prices:
+  llama-3.1-8b-instant:
+    input_per_1m_usd: 0.05
+    output_per_1m_usd: 0.08
+    is_placeholder: true  # NEEDS MANUAL UPDATE
+    note: "PLACEHOLDER - verify current Groq pricing before reporting costs"
+  llama-3.3-70b-versatile:
+    input_per_1m_usd: 0.59
+    output_per_1m_usd: 0.79
+    is_placeholder: true  # NEEDS MANUAL UPDATE
+    note: "PLACEHOLDER - verify current Groq pricing before reporting costs"
+  gemini-2.5-flash:
+    input_per_1m_usd: 0.15
+    output_per_1m_usd: 0.60
+    is_placeholder: true  # NEEDS MANUAL UPDATE
+    note: "PLACEHOLDER - verify current Gemini API pricing before reporting costs"
+
+thresholds:
+  router_confidence_min: 0.60
+  acceptance_confidence: 0.78
+  target_precision: 0.90
+  max_escalations: 2
+  retrieval_similarity_min: 0.35
+  risk_threshold: 0.50
+
+budget:
+  max_cost_usd: 0.01
+  max_latency_ms: 5000
+
+cache:
+  db_path: data/neuroroute.db
+  semantic_ttl_seconds: 3600
+
+client:
+  use_mock: false
+  timeout_seconds: 30.0
+  max_retries: 3
+  backoff_base_seconds: 0.5
+
