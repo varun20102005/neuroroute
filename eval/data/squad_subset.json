@@ -1,0 +1,190 @@
+{
+  "version": "squad-style-subset-v1",
+  "data": [
+    {
+      "title": "Apollo 11",
+      "paragraphs": [
+        {
+          "context": "Apollo 11 was the American spaceflight that first landed humans on the Moon. Commander Neil Armstrong and lunar module pilot Buzz Aldrin landed the Apollo Lunar Module Eagle on July 20, 1969, at 20:17 UTC, and Armstrong became the first person to step onto the Moon's surface six hours and 39 minutes later on July 21 at 02:56 UTC. Aldrin joined him 19 minutes later, and they spent about two and a quarter hours together exploring the site they had named Tranquility Base upon landing. Armstrong and Aldrin collected 47.5 pounds (21.5 kg) of lunar material to bring back to Earth while pilot Michael Collins flew the Command Module Columbia in lunar orbit.",
+          "qas": [
+            {
+              "id": "squad_001",
+              "question": "Who piloted the Command Module Columbia during Apollo 11?",
+              "answers": [{"text": "Michael Collins"}]
+            },
+            {
+              "id": "squad_002",
+              "question": "How much lunar material did Armstrong and Aldrin collect?",
+              "answers": [{"text": "47.5 pounds (21.5 kg)"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Normans",
+      "paragraphs": [
+        {
+          "context": "The Normans were a population arising in the medieval Duchy of Normandy from the intermingling between Norse Viking settlers and indigenous West Franks and Gallo-Romans. The term is also used to refer to emigrants from the duchy who conquered other territories such as England and Sicily. The Norse settlements in West Francia followed a series of raids on the French northern coast mainly from Denmark, although some also sailed from Norway and Sweden. These settlements were finally legitimized when Rollo, a Scandinavian Viking leader, agreed to swear fealty to King Charles III of West Francia following the siege of Chartres in 911.",
+          "qas": [
+            {
+              "id": "squad_003",
+              "question": "In what year did Rollo swear fealty to King Charles III following the siege of Chartres?",
+              "answers": [{"text": "911"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Photosynthesis",
+      "paragraphs": [
+        {
+          "context": "Photosynthesis is a system of biological processes by which photosynthetic organisms, such as most plants, algae, and cyanobacteria, convert light energy, typically from sunlight, into the chemical energy necessary to fuel their metabolism. In oxygenic photosynthesis, water acts as an electron donor and oxygen is released as a byproduct alongside carbohydrate synthesis. In plants and algae, photosynthesis takes place in organelles called chloroplasts, which contain the green pigment chlorophyll inside thylakoid membranes. Roughly 100 to 115 billion tons of carbon are converted into biomass each year through global photosynthetic activity.",
+          "qas": [
+            {
+              "id": "squad_004",
+              "question": "Inside which plant organelles does photosynthesis take place?",
+              "answers": [{"text": "chloroplasts"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Steam Engine",
+      "paragraphs": [
+        {
+          "context": "James Watt's design in the late eighteenth century dramatically improved the efficiency of Newcomen's atmospheric steam engine by introducing a separate condenser. Previously, the main cylinder had to be cooled on every stroke, wasting around three-quarters of the thermal energy of the steam. By condensing the steam in an isolated chamber kept permanently cool while keeping the working cylinder hot, Watt reduced fuel consumption by more than sixty percent. Partnering with manufacturer Matthew Boulton in Birmingham, Watt licensed the improved engine to mines, textile mills, and ironworks across Britain.",
+          "qas": [
+            {
+              "id": "squad_005",
+              "question": "What component did James Watt add to improve the Newcomen steam engine?",
+              "answers": [{"text": "a separate condenser"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Packet Switching",
+      "paragraphs": [
+        {
+          "context": "Packet switching is a method of grouping data into blocks called packets that are transmitted over a digital network independently of each other. Each packet consists of a header containing routing metadata such as source and destination addresses and a payload carrying user data. Pioneers Paul Baran at the RAND Corporation and Donald Davies at the National Physical Laboratory in the United Kingdom independently developed packet switching concepts in the 1960s to make communication networks resilient against node failures and efficient for bursty computer traffic. ARPANET later adopted packet switching as its foundational transport mechanism.",
+          "qas": [
+            {
+              "id": "squad_006",
+              "question": "Which two researchers independently developed packet switching in the 1960s?",
+              "answers": [{"text": "Paul Baran and Donald Davies"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Great Barrier Reef",
+      "paragraphs": [
+        {
+          "context": "The Great Barrier Reef is the world's largest coral reef system, composed of over 2,900 individual reefs and 900 islands stretching for over 2,300 kilometers across an area of approximately 344,400 square kilometers. Located in the Coral Sea off the coast of Queensland, Australia, the reef structure is built by billions of tiny organisms known as coral polyps. It supports extraordinary marine biodiversity and was selected as a UNESCO World Heritage Site in 1981.",
+          "qas": [
+            {
+              "id": "squad_007",
+              "question": "In what year was the Great Barrier Reef selected as a UNESCO World Heritage Site?",
+              "answers": [{"text": "1981"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Ada Lovelace",
+      "paragraphs": [
+        {
+          "context": "Augusta Ada King, Countess of Lovelace, was an English mathematician and writer chiefly known for her work on Charles Babbage's proposed mechanical general-purpose computer, the Analytical Engine. In 1843 she published an extensive set of notes appended to her translation of Luigi Menabrea's paper on the machine. Note G contained an algorithm intended to compute a sequence of Bernoulli numbers using the Analytical Engine, which many historians recognize as the first published computer program. Lovelace also foresaw that general-purpose symbol manipulation could extend beyond pure arithmetic to music and graphics.",
+          "qas": [
+            {
+              "id": "squad_008",
+              "question": "Which sequence of numbers was Ada Lovelace's algorithm in Note G designed to compute?",
+              "answers": [{"text": "Bernoulli numbers"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Transistor",
+      "paragraphs": [
+        {
+          "context": "The first working point-contact transistor was demonstrated at Bell Laboratories in Murray Hill, New Jersey, in December 1947 by John Bardeen and Walter Brattain under the group leadership of William Shockley. Designed to amplify and switch electrical signals using solid-state semiconductor material rather than fragile vacuum tubes, the invention transformed electronics by enabling smaller, cooler, and far more reliable circuits. Bardeen, Brattain, and Shockley were jointly awarded the Nobel Prize in Physics in 1956 for their research on semiconductors and discovery of the transistor effect.",
+          "qas": [
+            {
+              "id": "squad_009",
+              "question": "Where was the first working point-contact transistor demonstrated in December 1947?",
+              "answers": [{"text": "Bell Laboratories in Murray Hill, New Jersey"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Panama Canal",
+      "paragraphs": [
+        {
+          "context": "The Panama Canal is an artificial 82-kilometer waterway in Panama that connects the Atlantic Ocean with the Pacific Ocean, allowing maritime vessels to avoid the lengthy and hazardous journey around Cape Horn at the southern tip of South America. After an unsuccessful French construction effort led by Ferdinand de Lesseps in the 1880s, the United States took over the project in 1904 and completed the canal, which officially opened to commercial shipping on August 15, 1914. Ships are raised and lowered across Gatun Lake using three sets of locks.",
+          "qas": [
+            {
+              "id": "squad_010",
+              "question": "On what date did the Panama Canal officially open to commercial shipping?",
+              "answers": [{"text": "August 15, 1914"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CRISPR",
+      "paragraphs": [
+        {
+          "context": "CRISPR sequences are a family of DNA sequences found in the genomes of prokaryotic organisms such as bacteria and archaea. These sequences are derived from DNA fragments of bacteriophages that had previously infected the prokaryote and are used to detect and destroy DNA from similar bacteriophages during subsequent infections. Together with the Cas9 enzyme, CRISPR forms the basis of a programmable genome-editing technology demonstrated in 2012 by Jennifer Doudna and Emmanuelle Charpentier, enabling targeted cuts at specific genomic locations guided by synthetic RNA.",
+          "qas": [
+            {
+              "id": "squad_011",
+              "question": "Which enzyme works with CRISPR sequences to make targeted genomic cuts?",
+              "answers": [{"text": "Cas9"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Printing Press",
+      "paragraphs": [
+        {
+          "context": "Around 1440 in Mainz, Germany, goldsmith Johannes Gutenberg developed a mechanical movable-type printing press that combined durable metal alloy type, oil-based ink, and a modified screw press. Unlike earlier block printing methods, individual cast metal letters could be rapidly rearranged to compose new pages and reused across thousands of impressions. Within a few decades, printing presses spread across more than two hundred European cities, dramatically lowering the cost of books and accelerating the spread of Renaissance scholarship and scientific debate.",
+          "qas": [
+            {
+              "id": "squad_012",
+              "question": "In which city did Johannes Gutenberg develop his movable-type printing press around 1440?",
+              "answers": [{"text": "Mainz, Germany"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Hubble Space Telescope",
+      "paragraphs": [
+        {
+          "context": "Launched into low Earth orbit aboard Space Shuttle Discovery on April 24, 1990, the Hubble Space Telescope operates above Earth's distorting atmosphere to capture high-resolution ultraviolet, visible, and near-infrared observations. Shortly after launch, astronomers discovered a spherical aberration in its 2.4-meter primary mirror caused by a faulty testing instrument during grinding. In December 1993, Space Shuttle Endeavour astronauts performed Servicing Mission 1, installing corrective optics known as COSTAR that restored the observatory's planned optical sharpness.",
+          "qas": [
+            {
+              "id": "squad_013",
+              "question": "What corrective optics package was installed on Hubble during Servicing Mission 1 in 1993?",
+              "answers": [{"text": "COSTAR"}]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

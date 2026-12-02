@@ -40,6 +40,21 @@ pytest -v
 - `neuroroute/clients/`: Provider-agnostic `LLMClient` interface (`base.py`), `GroqClient` with retry/exponential backoff/timeout (`groq.py`), deterministic `MockClient` (`mock.py`), and `ProviderRouterClient` / `create_client` factory (`__init__.py`).
 - `neuroroute/cache.py`: SQLite `DiskCallCache` keyed by SHA-256 of `(provider, model, prompt, temperature)` and `CachedLLMClient`.
 - `neuroroute/tracker.py`: Per-call cost computation and SQLite logging for calls and TRD Section 5 query traces.
+- `neuroroute/signals.py`: Lexical, numeric/operator, reasoning, document-reference, local sentence-transformer embedding, retrieval similarity signal, and `RiskGate` (medical, legal, financial, irreversible actions).
+- `neuroroute/router.py`: Cold-start rule labeller, scikit-learn `LogisticRegression` Stage 1 classifier (`train()`), and Stage 2 small-LLM JSON fallback logged as router overhead.
+- `neuroroute/retrieval.py`: Document folder loader, overlapping word chunker, local embeddings, and persisted numpy cosine-similarity index (`Retriever`).
+- `neuroroute/tools.py`: AST-restricted `safe_calculate`, `math_recompute_check`, claim-level `check_grounding`, and `verify_with_llm`.
+- `neuroroute/graph.py`: 10-node library (`DEFAULT_NODE_SPECS`), 8 DAG pathway templates, and budget-aware `GraphPlanner` returning chosen graph plus rejected candidates and reasons.
+- `neuroroute/executor.py`: `GraphExecutor` running independent DAG nodes concurrently via `ThreadPoolExecutor` and producing TRD Section 5 traces.
+- `eval/build_retrieval_index.py`: CLI script to build a retrieval index from `eval/data/squad_subset.json` (or any SQuAD-format JSON file).
+
+## Building the SQuAD Retrieval Index
+
+```bash
+python -m eval.build_retrieval_index --input eval/data/squad_subset.json --output data/squad_index
+```
+
+Add `--offline-hash` to build deterministically without loading `sentence-transformers`.
 
 ## Project Structure
 
