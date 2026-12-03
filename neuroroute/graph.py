@@ -128,21 +128,26 @@ PRIOR_TEMPLATE_ACCURACY: dict[str, dict[str, float]] = {
     "easy_factual": {
         "simple_factual_fast": 0.90,
         "simple_factual_verified": 0.90,
+        "simple_factual_large_verified": 0.95,
     },
     "document_question": {
         "document_rag_light": 0.76,
         "document_rag_mid": 0.88,
+        "document_rag_large_verified": 0.95,
     },
     "math": {
         "math_calc_small": 0.78,
         "math_calc_verified": 0.89,
+        "math_calc_large_verified": 0.96,
     },
     "complex_reasoning": {
         "complex_reasoning_adaptive": 0.88,
         "simple_factual_verified": 0.74,
+        "complex_reasoning_large_verified": 0.95,
     },
     "risky": {
         "risky_mandatory_verify": 0.90,
+        "risky_large_verified": 0.96,
     },
 }
 
@@ -310,6 +315,73 @@ def build_default_templates() -> dict[str, PathwayTemplate]:
     return {t.template_id: t for t in templates}
 
 
+def build_escalation_templates() -> dict[str, PathwayTemplate]:
+    """Return tier-2 stronger pathway templates used during confidence escalation."""
+    escalation_templates = [
+        PathwayTemplate(
+            template_id="simple_factual_large_verified",
+            query_type="easy_factual",
+            tier=2,
+            description="Large model, independent verifier, then confidence check.",
+            nodes=(
+                _make_node("answer_large", "llm_large"),
+                _make_node("verify", "independent_verifier", depends_on=("answer_large",)),
+                _make_node("check_conf", "confidence_check", depends_on=("verify",)),
+            ),
+        ),
+        PathwayTemplate(
+            template_id="document_rag_large_verified",
+            query_type="document_question",
+            tier=2,
+            description="Retriever, large model, parallel grounding + verifier, then confidence check.",
+            nodes=(
+                _make_node("retrieve", "retriever"),
+                _make_node("answer_large", "llm_large", depends_on=("retrieve",)),
+                _make_node("grounding", "grounding_check", depends_on=("retrieve", "answer_large")),
+                _make_node("verify", "independent_verifier", depends_on=("retrieve", "answer_large")),
+                _make_node("check_conf", "confidence_check", depends_on=("grounding", "verify")),
+            ),
+        ),
+        PathwayTemplate(
+            template_id="math_calc_large_verified",
+            query_type="math",
+            tier=2,
+            description="Large model, parallel calculator + independent verifier, math recompute check, then confidence check.",
+            nodes=(
+                _make_node("answer_large", "llm_large"),
+                _make_node("calc", "calculator_tool", depends_on=("answer_large",)),
+                _make_node("verify", "independent_verifier", depends_on=("answer_large",)),
+                _make_node("recompute", "math_recompute_check", depends_on=("answer_large", "calc")),
+                _make_node("check_conf", "confidence_check", depends_on=("recompute", "verify")),
+            ),
+        ),
+        PathwayTemplate(
+            template_id="complex_reasoning_large_verified",
+            query_type="complex_reasoning",
+            tier=2,
+            description="Large model, independent verifier, then confidence check.",
+            nodes=(
+                _make_node("answer_large", "llm_large"),
+                _make_node("verify", "independent_verifier", depends_on=("answer_large",)),
+                _make_node("check_conf", "confidence_check", depends_on=("verify",)),
+            ),
+        ),
+        PathwayTemplate(
+            template_id="risky_large_verified",
+            query_type="risky",
+            tier=2,
+            description="Risk gate, large model, mandatory independent verifier, then confidence check.",
+            nodes=(
+                _make_node("gate", "risk_gate"),
+                _make_node("answer_large", "llm_large", depends_on=("gate",)),
+                _make_node("verify", "independent_verifier", depends_on=("answer_large",)),
+                _make_node("check_conf", "confidence_check", depends_on=("verify",)),
+            ),
+        ),
+    ]
+    return {t.template_id: t for t in escalation_templates}
+
+
 @dataclass(frozen=True)
 class PathwayEstimate:
     """Estimated cost, critical-path latency, and expected accuracy for a candidate graph."""
@@ -387,11 +459,17 @@ class GraphPlanner:
         config: AppConfig,
         *,
         templates: Mapping[str, PathwayTemplate] | None = None,
+        escalation_templates: Mapping[str, PathwayTemplate] | None = None,
         tracker_stats: Mapping[str, Mapping[str, float]] | None = None,
         benchmark_stats: Mapping[str, Mapping[str, float]] | None = None,
     ) -> None:
         self._config = config
         self._templates = dict(templates) if templates is not None else build_default_templates()
+        self._escalation_templates = (
+            dict(escalation_templates)
+            if escalation_templates is not None
+            else (build_escalation_templates() if templates is None else {})
+        )
         self._tracker_stats = {k: dict(v) for k, v in (tracker_stats or {}).items()}
         self._benchmark_stats = {k: dict(v) for k, v in (benchmark_stats or {}).items()}
 
@@ -562,6 +640,90 @@ class GraphPlanner:
                 )
             )
 
+        return PlannedPathway(
+            query_type=normalized_type,
+            selected=chosen,
+            rejected=tuple(rejected),
+        )
+
+    def plan_escalation(
+        self,
+        query_type: str,
+        current: PlannedPathway,
+        *,
+        budget: BudgetConfig | None = None,
+        exclude_templates: Sequence[str] = (),
+    ) -> PlannedPathway | None:
+        """Select a genuinely stronger pathway template within budget for escalation."""
+        normalized_type = normalize_query_type(query_type)
+        active_budget = budget or self._config.budget
+        excluded = set(exclude_templates) | {current.template_id}
+
+        combined: dict[str, PathwayTemplate] = dict(self._templates)
+        combined.update(self._escalation_templates)
+        candidates = [
+            t
+            for t in combined.values()
+            if t.query_type == normalized_type and t.template_id not in excluded
+        ]
+
+        current_tier = current.selected.template.tier
+        current_acc = current.selected.expected_accuracy
+
+        stronger_candidates = [
+            self._estimate_template(t, normalized_type)
+            for t in candidates
+            if (t.tier > current_tier)
+            or (
+                t.tier == current_tier
+                and self._estimate_template(t, normalized_type).expected_accuracy >= current_acc
+            )
+        ]
+
+        feasible: list[PathwayEstimate] = []
+        rejected: list[RejectedCandidate] = []
+        for est in stronger_candidates:
+            reasons: list[str] = []
+            if (
+                active_budget.max_cost_usd is not None
+                and est.estimated_cost_usd > active_budget.max_cost_usd
+            ):
+                reasons.append(
+                    f"estimated cost ${est.estimated_cost_usd:.6f} > max_cost_usd ${active_budget.max_cost_usd:.6f}"
+                )
+            if (
+                active_budget.max_latency_ms is not None
+                and est.estimated_latency_ms > active_budget.max_latency_ms
+            ):
+                reasons.append(
+                    f"estimated latency {est.estimated_latency_ms:.1f}ms > max_latency_ms {active_budget.max_latency_ms}ms"
+                )
+            if reasons:
+                rejected.append(
+                    RejectedCandidate(
+                        template_id=est.template.template_id,
+                        estimated_cost_usd=est.estimated_cost_usd,
+                        estimated_latency_ms=est.estimated_latency_ms,
+                        expected_accuracy=est.expected_accuracy,
+                        reason="; ".join(reasons),
+                    )
+                )
+            else:
+                feasible.append(est)
+
+        if not feasible:
+            if rejected:
+                raise BudgetExceededError(
+                    f"No stronger pathway for {normalized_type!r} fits remaining budget.",
+                    rejected=rejected,
+                )
+            return None
+
+        # Choose the immediate next-stronger tier first (lowest tier > current_tier, then highest expected accuracy).
+        feasible.sort(
+            key=lambda e: (e.template.tier, -e.expected_accuracy, e.estimated_cost_usd)
+        )
+        chosen = feasible[0]
         return PlannedPathway(
             query_type=normalized_type,
             selected=chosen,
